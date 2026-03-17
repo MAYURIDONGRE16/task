@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+thead {
+  background: #232f3e;
+  color: #fff;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  font-weight: 500;
+}
+
+tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: 0.3s;
+}
+
+tbody tr:hover {
+  background: #f9f9f9;
+}
+
+td img {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.edit-btn {
+  background: #007185;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  margin-right: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #d9534f;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #005f6b;
+}
+
+.delete-btn:hover {
+  background: #c9302c;
+}
+
+    </style>
+</head>
+<body>
+    <hr style="margin:40px 0; border:0.5px solid #ddd;">
+
+<h3 style="text-align:center; margin-bottom:20px;">Slider List</h3>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Caption</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+
+        <%data.map((val,err)=>{%>
+      <tr>
+        <td><%-val._id%></td>
+        <td>
+          <img src="/upload/<%-val.sliderImage%>" alt="slider">
+        </td>
+        <td><%-val.sliderTitle%></td>
+        <td><%-val.sliderCaption%></td>
+        <td>
+          <a href="/edit_slider/<%-val._id%>"><button class="edit-btn">Edit</button></a>
+          <a href="/delete_slider/<%-val._id%>"><button class="delete-btn">Delete</button></a>
+        </td>
+      </tr>
+      <%})%>
+
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
